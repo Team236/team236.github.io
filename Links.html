@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>236 Technoticks</title>
+    <title>Links | 236 TechnoTicks</title>
+    <meta name="description" content="Find FRC Team 236, the TechnoTicks, on YouTube, Facebook, X, Pinterest, The Blue Alliance and GitHub.">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -14,9 +15,6 @@
         font-family: 'Roboto', sans-serif;
         background-color: #f0f4f8;
         
-      }
-      .container button {
-            margin-bottom: 10px;
       }
       
       .gradient-bg {
@@ -43,10 +41,6 @@
       .robot-slideshow {
         box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
         border-radius: 0.5rem;
-        padding: 40px;
-      margin-left: 100px;
-      margin-right: 100px;
-                 
       }
       
       .header-banner {
@@ -97,29 +91,6 @@
         100% {
           transform: scale(1);
         }
-      }
-      /* Modified .container for buttons */
-      .button-container {
-        display: flex;
-        flex-direction: column; /* Stack buttons vertically */
-        align-items: center; /* Center buttons horizontally */
-        justify-content: center;
-        padding: 20px;
-      }
-
-      .section {
-        border: 1px solid #ccc;
-        padding: 20px;
-        margin-bottom: 20px;
-      }
-
-      .image {
-        max-width: 100%;
-        height: auto;
-      }
-
-      .text {
-        margin-left: 20px; /* Adjust the margin as needed */
       }
           /* ---------------- Theme base (shared with index.html) ---------------- */
       body {
@@ -305,6 +276,42 @@
       }
       @media (prefers-reduced-motion: reduce) { body .theme-toggle { transition: none; } }
 
+
+      /* ======================================================
+         Links page (cards follow the Bash @ the Beach page)
+         ====================================================== */
+      .lk-main { display: grid; gap: 1.5rem; max-width: 72rem; }
+      .lk-card { border-radius: 1rem; padding: 1.75rem; }
+      body.theme-coolLook .lk-card { background: rgba(15, 15, 30, 0.72); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+      body.theme-easyRead .lk-card { background: #fff; color: #111; border: 1px solid rgba(30,64,175,.14); box-shadow: 0 10px 24px -16px rgba(30,64,175,.45); }
+      .lk-hero { text-align: center; }
+      .lk-eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .8; margin-bottom: .4rem; }
+      .lk-h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 700; line-height: 1.1; }
+      .lk-lead { font-size: 1.1rem; line-height: 1.7; max-width: 40rem; margin: 1rem auto 0; }
+      .lk-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
+      a.lk-link { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.4rem; text-decoration: none; color: inherit; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+      a.lk-link:hover { transform: translateY(-3px); }
+      body.theme-coolLook a.lk-link:hover { border-color: rgba(140,167,250,.55); box-shadow: 0 14px 30px -16px rgba(90,125,245,.8); }
+      body.theme-easyRead a.lk-link:hover { border-color: rgba(30,64,175,.4); box-shadow: 0 14px 28px -14px rgba(30,64,175,.5); }
+      a.lk-link:focus-visible { outline: 3px solid #8ca7fa; outline-offset: 3px; }
+      .lk-icon { flex: 0 0 auto; width: 3.25rem; height: 3.25rem; border-radius: .9rem; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff; background: var(--lk-brand, linear-gradient(135deg, #5a7df5, #8b5cf6)); box-shadow: 0 8px 18px -10px rgba(0,0,0,.7); }
+      .lk-body { flex: 1 1 auto; min-width: 0; }
+      .lk-name { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: 1.15rem; font-weight: 700; line-height: 1.2; }
+      .lk-desc { margin-top: .3rem; font-size: .92rem; line-height: 1.45; opacity: .8; }
+      .lk-status { display: inline-block; padding: .15rem .55rem; border-radius: 999px; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+      body.theme-coolLook .lk-status { background: rgba(140,167,250,.14); border: 1px solid rgba(140,167,250,.3); color: #c7d2fe; }
+      body.theme-easyRead .lk-status { background: #eef2ff; border: 1px solid #c7d2fe; color: #1e3a8a; }
+      .lk-go { flex: 0 0 auto; opacity: .55; transition: transform .2s ease, opacity .2s ease; }
+      a.lk-link:hover .lk-go { opacity: 1; transform: translateX(3px); }
+      .lk-tba { --lk-brand: linear-gradient(135deg, #3f51b5, #1e3a8a); }
+      .lk-tba .lk-icon { font-size: 1.35rem; }
+      @media (max-width: 640px) {
+        .lk-card { padding: 1.25rem; }
+        a.lk-link { padding: 1rem 1.1rem; gap: .85rem; }
+        .lk-grid { grid-template-columns: 1fr; gap: .9rem; }
+      }
+      @media (prefers-reduced-motion: reduce) { a.lk-link, .lk-go { transition: none; } a.lk-link:hover { transform: none; } }
+
     </style>
       <link rel="stylesheet" href="site-bar.css">
   </head>
@@ -329,118 +336,67 @@
     </header>
     <div class="site-bar-spacer" aria-hidden="true"></div>
     
-    <main>
-    <center>
-    <br>
-      <div>
-      
-<center> <h1>Links to our social media</h1>
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 my-10 lk-main">
 
-      <div class="button-container">
-        <a href="https://www.youtube.com/@thetechnoticks" target="_blank">
-          <button
-            style="
-              background-color: rgb(39, 65, 152);
-              color: rgb(240, 243, 246);
-              border-radius: 8px;
-              height: 50px;
-              width: 240px;
-              font-size: 18px;
-              font-family: 'Franklin Gothic Medium', 'Arial', Arial,
-                sans-serif;
-                              margin-bottom: 10px;
-            "
-          >
-            Youtube (semi-inactive)
-          </button>
+      <!-- ================= Intro ================= -->
+      <section class="lk-card lk-hero">
+        <p class="lk-eyebrow"><i class="fas fa-link" aria-hidden="true"></i> Team 236, the TechnoTicks</p>
+        <h1 class="lk-h1">Links to our social media</h1>
+        <p class="lk-lead">Follow the team, check our match results, or browse our code. Every link opens in a new tab.</p>
+      </section>
+
+      <!-- ================= Links ================= -->
+      <section class="lk-grid" aria-label="Team links">
+        <a class="lk-card lk-link" href="https://www.youtube.com/@thetechnoticks" target="_blank" rel="noopener">
+          <span class="lk-icon" style="--lk-brand: #dc2626"><i class="fab fa-youtube" aria-hidden="true"></i></span>
+          <span class="lk-body">
+            <span class="lk-name">YouTube <span class="lk-status">Semi-inactive</span></span>
+            <span class="lk-desc">Robot reveals, match videos and team highlights.</span>
+          </span>
+          <i class="fas fa-arrow-up-right-from-square lk-go" aria-hidden="true"></i>
         </a>
-        <a href="https://www.facebook.com/FIRSTTeam236/" target="_blank">
-          <button
-            style="
-              background-color: rgb(39, 65, 152);
-              color: rgb(240, 243, 246);
-              border-radius: 8px;
-              height: 50px;
-              width: 240px;
-              font-size: 18px;
-              font-family: 'Franklin Gothic Medium', 'Arial', Arial,
-                sans-serif;
-                              margin-bottom: 10px;
-            "
-          >
-            Facebook
-          </button>
+        <a class="lk-card lk-link" href="https://www.facebook.com/FIRSTTeam236/" target="_blank" rel="noopener">
+          <span class="lk-icon" style="--lk-brand: #1877f2"><i class="fab fa-facebook-f" aria-hidden="true"></i></span>
+          <span class="lk-body">
+            <span class="lk-name">Facebook</span>
+            <span class="lk-desc">Team news, events and photos.</span>
+          </span>
+          <i class="fas fa-arrow-up-right-from-square lk-go" aria-hidden="true"></i>
         </a>
-        <a href="https://x.com/technoticks236" target="_blank">
-          <button
-            style="
-              background-color: rgb(39, 65, 152);
-              color: rgb(240, 243, 246);
-              border-radius: 8px;
-              height: 50px;
-              width: 240px;
-              font-size: 18px;
-              font-family: 'Franklin Gothic Medium', 'Arial', Arial,
-                sans-serif;
-                              margin-bottom: 10px;
-            "
-          >
-            X.com account (inactive)
-          </button>
+        <a class="lk-card lk-link" href="https://x.com/technoticks236" target="_blank" rel="noopener">
+          <span class="lk-icon" style="--lk-brand: #111111"><i class="fab fa-twitter" aria-hidden="true"></i></span>
+          <span class="lk-body">
+            <span class="lk-name">X.com account <span class="lk-status">Inactive</span></span>
+            <span class="lk-desc">@technoticks236</span>
+          </span>
+          <i class="fas fa-arrow-up-right-from-square lk-go" aria-hidden="true"></i>
         </a>
-        <a href="https://www.pinterest.com/team236/6" target="_blank">
-          <button
-            style="
-              background-color: rgb(39, 65, 152);
-              color: rgb(240, 243, 246);
-              border-radius: 8px;
-              height: 50px;
-              width: 240px;
-              font-size: 18px;
-              font-family: 'Franklin Gothic Medium', 'Arial', Arial,
-                sans-serif;
-                              margin-bottom: 10px;
-            "
-          >
-            Pinterest (Inactive since 2014)
-          </button>
+        <a class="lk-card lk-link" href="https://www.pinterest.com/team236/6" target="_blank" rel="noopener">
+          <span class="lk-icon" style="--lk-brand: #e60023"><i class="fab fa-pinterest-p" aria-hidden="true"></i></span>
+          <span class="lk-body">
+            <span class="lk-name">Pinterest <span class="lk-status">Inactive since 2014</span></span>
+            <span class="lk-desc">Our older boards from past seasons.</span>
+          </span>
+          <i class="fas fa-arrow-up-right-from-square lk-go" aria-hidden="true"></i>
         </a>
-        <a href="https://www.thebluealliance.com/team/236/" target="_blank">
-          <button
-            style="
-              background-color: rgb(39, 65, 152);
-              color: rgb(240, 243, 246);
-              border-radius: 8px;
-              height: 50px;
-              width: 240px;
-              font-size: 18px;
-              font-family: 'Franklin Gothic Medium', 'Arial', Arial,
-                sans-serif;
-                              margin-bottom: 10px;
-            "
-          >
-            Blue alliance
-          </button>
+        <a class="lk-card lk-link lk-tba" href="https://www.thebluealliance.com/team/236/" target="_blank" rel="noopener">
+          <span class="lk-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></span>
+          <span class="lk-body">
+            <span class="lk-name">The Blue Alliance</span>
+            <span class="lk-desc">Match results, rankings and event history for Team 236.</span>
+          </span>
+          <i class="fas fa-arrow-up-right-from-square lk-go" aria-hidden="true"></i>
         </a>
-        <a href="https://github.com/Team236" target="_blank">
-          <button
-            style="
-              background-color: rgb(39, 65, 152);
-              color: rgb(240, 243, 246);
-              border-radius: 8px;
-              height: 50px;
-              width: 240px;
-              font-size: 18px;
-              font-family: 'Franklin Gothic Medium', 'Arial', Arial,
-                sans-serif;
-            "
-          >
-            Github
-          </button>
+        <a class="lk-card lk-link" href="https://github.com/Team236" target="_blank" rel="noopener">
+          <span class="lk-icon" style="--lk-brand: #24292f"><i class="fab fa-github" aria-hidden="true"></i></span>
+          <span class="lk-body">
+            <span class="lk-name">GitHub</span>
+            <span class="lk-desc">Robot code and this website's source.</span>
+          </span>
+          <i class="fas fa-arrow-up-right-from-square lk-go" aria-hidden="true"></i>
         </a>
-      </div>
-    </center>
-      </div>
+      </section>
     </main>
     
     <footer class="bg-gray-800 text-white py-8">
