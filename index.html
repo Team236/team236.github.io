@@ -539,7 +539,6 @@
         content: ''; position: absolute; left: 0; top: .6em; width: .5rem; height: .5rem; border-radius: 50%;
         background: linear-gradient(135deg, var(--fp-accent), var(--fp-accent2));
       }
-      .fp-robot-awards h3 { margin: 0 0 .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--fp-muted); }
       .fp-robot-links { display: flex; flex-wrap: wrap; gap: .5rem; }
       .fp-robot-links a {
         display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .85rem; border-radius: 999px;
@@ -688,9 +687,9 @@
           <h2 class="fp-h2" id="fp-robot-h">T.U.B.</h2>
           <p id="fp-robot-sub">Built for the 2026 <em>FIRST</em>&reg; Robotics Competition game, <em>Rebuilt</em>.</p>
           <div class="fp-robot-body" id="fp-robot-body" hidden></div>
-          <div class="fp-robot-awards" id="fp-robot-awards" hidden>
-            <h3>Awards this season</h3>
-            <ul class="fp-badges" id="fp-robot-award-list"></ul>
+          <div class="fp-robot-body" id="fp-robot-awards" hidden>
+            <p>Awards this season:</p>
+            <ul id="fp-robot-award-list"></ul>
           </div>
           <div class="fp-robot-links" id="fp-robot-links" hidden></div>
           <div class="fp-actions">
@@ -1405,7 +1404,7 @@
           }).sort(function (a, b) { return (a.award_type <= 1 ? 0 : 1) - (b.award_type <= 1 ? 0 : 1); });
           if (mine.length) {
             var ul = mk('ul', 'fp-badges');
-            mine.forEach(function (a) { ul.appendChild(mk('li', a.award_type <= 1 ? 'gold' : '', a.name)); });
+            mine.forEach(function (a) { ul.appendChild(mk('li', '', a.name)); });
             card.appendChild(ul);
           }
           var link = mk('a', 'fp-event-link', 'View on The Blue Alliance \u2192');
@@ -1570,7 +1569,7 @@
           var ul = $('fp-robot-award-list'); ul.innerHTML = '';
           list.forEach(function (a) {
             var ev = names[a.event_key];
-            ul.appendChild(mk('li', a.award_type <= 1 ? 'gold' : '', a.name + (ev ? ' \u00b7 ' + ev : '')));
+            ul.appendChild(mk('li', '', a.name + (ev ? ' \u00b7 ' + ev : '')));
           });
           $('fp-robot-awards').hidden = false;
         }
