@@ -377,10 +377,13 @@
 
       /* Instagram embed panel */
       .rc-media.ig { flex-direction: column; gap: .85rem; }
-      .rc-media iframe.ig-embed {
-        width: 100%; max-width: 540px; aspect-ratio: auto; height: 680px; min-height: 0;
+      .ig-crop {
+        width: 100%; max-width: 540px; overflow: hidden;
         border-radius: 1rem; background: #fff; box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.6);
-        color-scheme: light;
+      }
+      .rc-media .ig-crop iframe.ig-embed {
+        width: 100%; aspect-ratio: auto; height: 680px; min-height: 0; border-radius: 0;
+        background: #fff; color-scheme: light;
       }
       .ig-open {
         display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .9rem; border-radius: 999px;
@@ -544,7 +547,7 @@
       <div class="ra-list">
       <article class="rc has-media" id="y2026">
         <div class="rc-media ig">
-          <iframe class="ig-embed" src="https://www.instagram.com/p/DXHZGUhF-nD/embed/" title="Team 236's 2026 robot on Instagram" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media" style="height: 680px;"></iframe>
+          <div class="ig-crop"><iframe class="ig-embed" src="https://www.instagram.com/p/DXHZGUhF-nD/embed/" title="Team 236's 2026 robot on Instagram" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media" style="height: 680px;"></iframe></div>
           <a class="ig-open" href="https://www.instagram.com/p/DXHZGUhF-nD/" target="_blank" rel="noopener"><i class="fab fa-instagram" aria-hidden="true"></i>View on Instagram</a>
         </div>
         <div class="rc-content">
@@ -1018,6 +1021,7 @@
       <!-- Instagram embed auto-height -->
     <script>
       (function () {
+        var IG_FOOTER = 176;   // px of Instagram's footer (View more, likes, Add a comment) to hide
         window.addEventListener('message', function (e) {
           var host = '';
           try { host = new URL(e.origin).hostname; } catch (err) { return; }
@@ -1026,7 +1030,11 @@
           if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
           if (!d || d.type !== 'MEASURE' || !d.details || !d.details.height) return;
           Array.prototype.forEach.call(document.querySelectorAll('iframe.ig-embed'), function (f) {
-            if (f.contentWindow === e.source) f.style.height = Math.ceil(d.details.height) + 'px';
+            if (f.contentWindow !== e.source) return;
+            var h = Math.ceil(d.details.height), box = f.parentNode;
+            f.style.height = h + 'px';
+            // crop Instagram's white likes / comment footer off the bottom of the post
+            if (box && box.classList.contains('ig-crop')) box.style.height = Math.max(200, h - (+box.getAttribute('data-crop') || IG_FOOTER)) + 'px';
           });
         });
       })();
