@@ -530,6 +530,38 @@
       }
       .fp-robot-art em { margin-top: .25rem; font-style: normal; font-size: 1.1rem; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: rgba(255, 255, 255, 0.85); }
 
+      /* latest robot: filled from the newest card on the robot archive */
+      .fp-robot-body { font-size: 1.02rem; line-height: 1.65; color: var(--fp-muted); }
+      .fp-robot-body p { margin: 0 0 .6rem; }
+      .fp-robot-body ul { margin: .25rem 0 0; padding: 0; list-style: none; }
+      .fp-robot-body li { position: relative; margin: .35rem 0; padding-left: 1.4rem; }
+      .fp-robot-body li::before {
+        content: ''; position: absolute; left: 0; top: .6em; width: .5rem; height: .5rem; border-radius: 50%;
+        background: linear-gradient(135deg, var(--fp-accent), var(--fp-accent2));
+      }
+      .fp-robot-awards h3 { margin: 0 0 .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--fp-muted); }
+      .fp-robot-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+      .fp-robot-links a {
+        display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .85rem; border-radius: 999px;
+        font-size: .9rem; font-weight: 500; text-decoration: none; color: var(--fp-text);
+        background: var(--fp-chip); border: 1px solid var(--fp-chip-border); transition: border-color .2s ease, transform .2s ease;
+      }
+      .fp-robot-links a i { color: var(--fp-accent); }
+      .fp-robot-links a:hover { border-color: var(--fp-accent); transform: translateY(-2px); }
+      .fp-robot-art.has-media { min-height: 0; padding: clamp(1rem, 3vw, 1.75rem); gap: .85rem; }
+      .fp-robot-art.has-media img { display: block; width: 100%; height: auto; max-height: 36rem; object-fit: contain; border-radius: 1rem; }
+      .fp-robot-art.has-media iframe { display: block; width: 100%; aspect-ratio: 480 / 299; height: auto; border: 0; border-radius: 1rem; }
+      .fp-robot-art.has-media iframe.ig-embed {
+        max-width: 30rem; aspect-ratio: auto; height: 640px; background: #fff; color-scheme: light;
+        box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.6);
+      }
+      @media (max-width: 480px) { .fp-robot-art.has-media iframe.ig-embed { height: 560px; } }
+      .fp-robot-art .ig-open {
+        display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .9rem; border-radius: 999px; font-size: .85rem; text-decoration: none;
+        color: #fff; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .fp-robot-art .ig-open:hover { background: rgba(255, 255, 255, 0.2); }
+
       /* join banner */
       .fp-join {
         display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 1.5rem; margin-top: clamp(3rem, 7vw, 5.5rem); padding: clamp(1.5rem, 4vw, 2.5rem);
@@ -647,18 +679,26 @@
         <div id="fp-field-body"></div>
       </section>
 
-      <!-- ================= Latest robot ================= -->
-      <section class="fp-sec fp-robot fp-rv" aria-labelledby="fp-robot-h">
+      <!-- ================= Latest robot =================
+           The newest season card on Robot_archive.html is read in at load time and fills this section,
+           so updating the archive updates the home page too. The text below shows if that can't load. -->
+      <section class="fp-sec fp-robot fp-rv" id="fp-robot" aria-labelledby="fp-robot-h">
         <div class="fp-robot-copy">
-          <p class="fp-eyebrow">Latest robot &middot; 2026</p>
+          <p class="fp-eyebrow" id="fp-robot-eyebrow">Latest robot &middot; 2026</p>
           <h2 class="fp-h2" id="fp-robot-h">T.U.B.</h2>
-          <p>Built for the 2026 <em>FIRST</em>&reg; Robotics Competition game, <em>Rebuilt</em>.</p>
+          <p id="fp-robot-sub">Built for the 2026 <em>FIRST</em>&reg; Robotics Competition game, <em>Rebuilt</em>.</p>
+          <div class="fp-robot-body" id="fp-robot-body" hidden></div>
+          <div class="fp-robot-awards" id="fp-robot-awards" hidden>
+            <h3>Awards this season</h3>
+            <ul class="fp-badges" id="fp-robot-award-list"></ul>
+          </div>
+          <div class="fp-robot-links" id="fp-robot-links" hidden></div>
           <div class="fp-actions">
-            <a class="fp-btn fp-btn-primary" href="https://team236.github.io/Robot_archive#y2026">Meet T.U.B.</a>
+            <a class="fp-btn fp-btn-primary" id="fp-robot-more" href="https://team236.github.io/Robot_archive#y2026">Meet T.U.B.</a>
             <a class="fp-btn fp-btn-outline" href="https://team236.github.io/Robot_archive">See every robot</a>
           </div>
         </div>
-        <div class="fp-robot-art" aria-hidden="true"><span>2026</span><em>Rebuilt</em></div>
+        <div class="fp-robot-art" id="fp-robot-art" aria-hidden="true"><span>2026</span><em>Rebuilt</em></div>
       </section>
 
       <!-- ================= Explore ================= -->
@@ -1412,7 +1452,140 @@
           $('fp-field').hidden = false;
         }
 
+        // ============================================================
+        // LATEST ROBOT: read the newest season card from the robot archive,
+        // so the home page always matches Robot_archive.html
+        // ============================================================
+        var ARCHIVE_URL = 'Robot_archive.html';
+        var robotYear = 0, tbaData = null;
+        function oneLine(el) { return (el && el.textContent || '').replace(/\s+/g, ' ').trim(); }
+        function safeUrl(u, hosts) {
+          try {
+            var url = new URL(u, location.href);
+            if (url.origin === location.origin) return hosts ? '' : url.href;
+            if (url.protocol !== 'https:') return '';
+            if (hosts && !hosts.some(function (h) { return url.hostname === h || url.hostname.slice(-h.length - 1) === '.' + h; })) return '';
+            return url.href;
+          } catch (e) { return ''; }
+        }
+        function robotMedia(src) {           // photo or embed from the archive card, rebuilt with only the bits we need
+          if (!src) return null;
+          var frag = document.createDocumentFragment();
+          var pic = src.querySelector('picture'), img = src.querySelector('img'), fr = src.querySelector('iframe');
+          if (img) {
+            var p2 = document.createElement('picture');
+            if (pic) Array.prototype.forEach.call(pic.querySelectorAll('source'), function (so) {
+              var set = safeUrl(so.getAttribute('srcset'));
+              if (!set) return;
+              var s2 = document.createElement('source'); s2.srcset = set; if (so.type) s2.type = so.type; p2.appendChild(s2);
+            });
+            var im = document.createElement('img'), u = safeUrl(img.getAttribute('src'));
+            if (!u) return null;
+            im.src = u; im.alt = img.getAttribute('alt') || ''; im.loading = 'lazy'; im.decoding = 'async';
+            ['width', 'height'].forEach(function (a) { if (img.getAttribute(a)) im.setAttribute(a, img.getAttribute(a)); });
+            p2.appendChild(im); frag.appendChild(p2);
+            return frag;
+          }
+          if (fr) {
+            var fu = safeUrl(fr.getAttribute('src'), ['instagram.com', 'docs.google.com', 'youtube.com', 'youtube-nocookie.com']);
+            if (!fu) return null;
+            var f2 = document.createElement('iframe');
+            f2.src = fu; f2.title = fr.getAttribute('title') || 'Robot photos'; f2.loading = 'lazy';
+            f2.setAttribute('allowfullscreen', ''); f2.setAttribute('scrolling', fr.getAttribute('scrolling') || 'auto');
+            if (fr.classList.contains('ig-embed')) f2.className = 'ig-embed';
+            frag.appendChild(f2);
+            var ig = src.querySelector('a.ig-open'), iu = ig && safeUrl(ig.getAttribute('href'), ['instagram.com']);
+            if (iu) {
+              var a = mk('a', 'ig-open'); a.href = iu; a.target = '_blank'; a.rel = 'noopener';
+              a.innerHTML = '<i class="fab fa-instagram" aria-hidden="true"></i>'; a.appendChild(document.createTextNode('View on Instagram'));
+              frag.appendChild(a);
+            }
+            return frag;
+          }
+          return null;
+        }
+        function renderRobot(card) {
+          var yearTxt = oneLine(card.querySelector('.rc-year')), game = oneLine(card.querySelector('.rc-game'));
+          var nameEl = card.querySelector('.rc-robot-name');
+          var name = nameEl && !nameEl.classList.contains('unknown') ? oneLine(nameEl).replace(/["\u201c\u201d]/g, '').trim() : '';
+          robotYear = parseInt(yearTxt, 10) || 0;
+          if (!yearTxt) return;
+
+          $('fp-robot-eyebrow').textContent = 'Latest robot \u00b7 ' + yearTxt;
+          $('fp-robot-h').textContent = name || 'Our ' + yearTxt + ' robot';
+          var sub = $('fp-robot-sub'); sub.textContent = '';
+          sub.appendChild(document.createTextNode('Built for the ' + yearTxt + ' '));
+          sub.appendChild(mk('em', '', 'FIRST'));
+          sub.appendChild(document.createTextNode('\u00ae Robotics Competition game' + (game ? ', ' : '.')));
+          if (game) { sub.appendChild(mk('em', '', game)); sub.appendChild(document.createTextNode('.')); }
+
+          // game description and how points are scored (text only)
+          var body = $('fp-robot-body'), src = card.querySelector('.rc-body'); body.innerHTML = '';
+          if (src) Array.prototype.forEach.call(src.children, function (el) {
+            var tag = el.tagName.toLowerCase();
+            if (tag === 'p' && oneLine(el)) body.appendChild(mk('p', '', oneLine(el)));
+            else if (tag === 'ul') {
+              var ul = mk('ul');
+              Array.prototype.forEach.call(el.querySelectorAll('li'), function (li) { if (oneLine(li)) ul.appendChild(mk('li', '', oneLine(li))); });
+              if (ul.children.length) body.appendChild(ul);
+            }
+          });
+          body.hidden = !body.children.length;
+
+          // Statbotics / Blue Alliance / 3D model links
+          var links = $('fp-robot-links'); links.innerHTML = '';
+          Array.prototype.forEach.call(card.querySelectorAll('a.rc-link'), function (a) {
+            var u = safeUrl(a.getAttribute('href')); if (!u) return;
+            var b = mk('a'); b.href = u; b.target = '_blank'; b.rel = 'noopener';
+            var ic = a.querySelector('i');
+            if (ic) { var i2 = mk('i', ic.className.replace(/[^\w\s-]/g, '')); i2.setAttribute('aria-hidden', 'true'); b.appendChild(i2); }
+            b.appendChild(document.createTextNode(oneLine(a)));
+            links.appendChild(b);
+          });
+          links.hidden = !links.children.length;
+
+          var more = $('fp-robot-more');
+          if (card.id) more.href = 'https://team236.github.io/Robot_archive#' + encodeURIComponent(card.id);
+          more.textContent = name ? 'More about ' + name : 'More about this robot';
+
+          var media = robotMedia(card.querySelector('.rc-media'));
+          if (media) {
+            var art = $('fp-robot-art'); art.innerHTML = ''; art.appendChild(media);
+            art.classList.add('has-media'); art.removeAttribute('aria-hidden');
+          }
+          renderRobotAwards();
+        }
+        function renderRobotAwards() {       // this robot's season awards, from The Blue Alliance
+          if (!robotYear || !tbaData || !Array.isArray(tbaData.awards)) return;
+          var names = {};
+          (tbaData.events || []).forEach(function (e) { names[e.key] = e.short_name || e.name; });
+          var seen = {}, list = [];
+          tbaData.awards.forEach(function (a) {
+            if (a.year !== robotYear || !a.name) return;
+            var k = a.name + '|' + a.event_key; if (seen[k]) return; seen[k] = 1;
+            list.push(a);
+          });
+          if (!list.length) return;
+          list.sort(function (a, b) { return (a.award_type <= 1 ? 0 : 1) - (b.award_type <= 1 ? 0 : 1); });
+          var ul = $('fp-robot-award-list'); ul.innerHTML = '';
+          list.forEach(function (a) {
+            var ev = names[a.event_key];
+            ul.appendChild(mk('li', a.award_type <= 1 ? 'gold' : '', a.name + (ev ? ' \u00b7 ' + ev : '')));
+          });
+          $('fp-robot-awards').hidden = false;
+        }
+        if ('DOMParser' in window && window.fetch) {
+          fetch(ARCHIVE_URL, { cache: 'no-cache' })
+            .then(function (r) { if (!r.ok) throw new Error('archive ' + r.status); return r.text(); })
+            .then(function (html) {
+              var card = new DOMParser().parseFromString(html, 'text/html').querySelector('.ra-list article.rc');
+              if (card) renderRobot(card);
+            })
+            .catch(function () { /* keep the built-in summary */ });
+        }
+
         loadTba().then(function (d) {
+          tbaData = d; renderRobotAwards();
           renderStats(d);
           renderField(d);
         }, function () {          // The Blue Alliance couldn't be reached and we have nothing saved: leave the numbers out
