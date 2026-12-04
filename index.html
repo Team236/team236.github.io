@@ -550,11 +550,12 @@
       .fp-robot-art.has-media { min-height: 0; padding: clamp(1rem, 3vw, 1.75rem); gap: .85rem; }
       .fp-robot-art.has-media img { display: block; width: 100%; height: auto; max-height: 36rem; object-fit: contain; border-radius: 1rem; }
       .fp-robot-art.has-media iframe { display: block; width: 100%; aspect-ratio: 480 / 299; height: auto; border: 0; border-radius: 1rem; }
-      .fp-robot-art.has-media iframe.ig-embed {
-        max-width: 30rem; aspect-ratio: auto; height: 640px; background: #fff; color-scheme: light;
+      .fp-robot-art .ig-crop {
+        width: 100%; max-width: 30rem; overflow: hidden; border-radius: 1rem; background: #fff;
         box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.6);
       }
-      @media (max-width: 480px) { .fp-robot-art.has-media iframe.ig-embed { height: 560px; } }
+      .fp-robot-art.has-media .ig-crop iframe.ig-embed { aspect-ratio: auto; height: 640px; border-radius: 0; background: #fff; color-scheme: light; }
+      @media (max-width: 480px) { .fp-robot-art.has-media .ig-crop iframe.ig-embed { height: 560px; } }
       .fp-robot-art .ig-open {
         display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .9rem; border-radius: 999px; font-size: .85rem; text-decoration: none;
         color: #fff; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.3);
@@ -1491,8 +1492,10 @@
             var f2 = document.createElement('iframe');
             f2.src = fu; f2.title = fr.getAttribute('title') || 'Robot photos'; f2.loading = 'lazy';
             f2.setAttribute('allowfullscreen', ''); f2.setAttribute('scrolling', fr.getAttribute('scrolling') || 'auto');
-            if (fr.classList.contains('ig-embed')) f2.className = 'ig-embed';
-            frag.appendChild(f2);
+            if (fr.classList.contains('ig-embed')) {
+              f2.className = 'ig-embed';
+              var crop = mk('div', 'ig-crop'); crop.appendChild(f2); frag.appendChild(crop);
+            } else frag.appendChild(f2);
             var ig = src.querySelector('a.ig-open'), iu = ig && safeUrl(ig.getAttribute('href'), ['instagram.com']);
             if (iu) {
               var a = mk('a', 'ig-open'); a.href = iu; a.target = '_blank'; a.rel = 'noopener';
@@ -1573,6 +1576,23 @@
           });
           $('fp-robot-awards').hidden = false;
         }
+        // Instagram posts its real height; use it, then crop the white footer off the bottom
+        var IG_FOOTER = 176;   // px of Instagram's footer (View more, likes, Add a comment) to hide
+        window.addEventListener('message', function (e) {
+          var host = '';
+          try { host = new URL(e.origin).hostname; } catch (err) { return; }
+          if (!/(^|\.)instagram\.com$/.test(host)) return;
+          var d = e.data;
+          if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
+          if (!d || d.type !== 'MEASURE' || !d.details || !d.details.height) return;
+          Array.prototype.forEach.call(document.querySelectorAll('iframe.ig-embed'), function (f) {
+            if (f.contentWindow !== e.source) return;
+            var h = Math.ceil(d.details.height), box = f.parentNode;
+            f.style.height = h + 'px';
+            // crop Instagram's white likes / comment footer off the bottom of the post
+            if (box && box.classList.contains('ig-crop')) box.style.height = Math.max(200, h - (+box.getAttribute('data-crop') || IG_FOOTER)) + 'px';
+          });
+        });
         if ('DOMParser' in window && window.fetch) {
           fetch(ARCHIVE_URL, { cache: 'no-cache' })
             .then(function (r) { if (!r.ok) throw new Error('archive ' + r.status); return r.text(); })
