@@ -440,9 +440,8 @@
       /* ---------- on the field: season results from The Blue Alliance ---------- */
       .fp-season-sum { margin: .75rem 0 0; font-size: 1.15rem; color: var(--fp-muted); }
       .fp-field-note { margin: .5rem 0 0; font-size: .9rem; }
-      .fp-group-h { margin: 2.25rem 0 0; font-size: 1.2rem; font-weight: 700; color: var(--fp-text); }
       .fp-events { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; margin-top: 1.25rem; }
-      .fp-group-h + .fp-events { margin-top: .9rem; }
+      .fp-h2.fp-season-h { margin-top: 3rem; }
       .fp-event {
         display: flex; flex-direction: column; gap: .6rem; padding: 1.3rem; border-radius: 1.25rem;
         background: var(--fp-card); border: 1px solid var(--fp-border); box-shadow: var(--fp-shadow);
@@ -639,16 +638,27 @@
         </div>
       </section>
 
-      <!-- ================= Mission ================= -->
-      <section class="fp-sec fp-rv" aria-labelledby="fp-mission-h">
-        <p class="fp-eyebrow">What we stand for</p>
-        <h2 class="fp-h2" id="fp-mission-h">Our mission</h2>
-        <ul class="fp-goals">
-          <li class="fp-goal fp-goal-1"><i class="fas fa-flask fp-goal-ico" aria-hidden="true"></i><h3>Inspire</h3><p>To inspire and educate students in the fields of STEM.</p></li>
-          <li class="fp-goal fp-goal-2"><i class="fas fa-handshake fp-goal-ico" aria-hidden="true"></i><h3>Gracious Professionalism</h3><p>To foster a culture of Gracious-Professionalism.</p></li>
-          <li class="fp-goal fp-goal-3"><i class="fas fa-trophy fp-goal-ico" aria-hidden="true"></i><h3>Compete</h3><p>To compete at the highest level of <em>FIRST</em> Robotics Competition.</p></li>
-          <li class="fp-goal fp-goal-4"><i class="fas fa-hands-helping fp-goal-ico" aria-hidden="true"></i><h3>Give back</h3><p>To give back to our community through outreach and mentorship.</p></li>
-        </ul>
+      <!-- ================= On the field (live from The Blue Alliance) ================= -->
+      <section class="fp-sec fp-rv" id="fp-field" aria-labelledby="fp-field-h" hidden>
+        <p class="fp-eyebrow">On the field</p>
+        <h2 class="fp-h2" id="fp-field-h">Season results</h2>
+        <p class="fp-season-sum" id="fp-season-sum" hidden></p>
+        <p class="fp-field-note">Live from <a href="https://www.thebluealliance.com/team/236" target="_blank" rel="noopener">The Blue Alliance</a>.</p>
+        <div id="fp-field-body"></div>
+      </section>
+
+      <!-- ================= Latest robot ================= -->
+      <section class="fp-sec fp-robot fp-rv" aria-labelledby="fp-robot-h">
+        <div class="fp-robot-copy">
+          <p class="fp-eyebrow">Latest robot &middot; 2026</p>
+          <h2 class="fp-h2" id="fp-robot-h">T.U.B.</h2>
+          <p>Built for the 2026 <em>FIRST</em>&reg; Robotics Competition game, <em>Rebuilt</em>.</p>
+          <div class="fp-actions">
+            <a class="fp-btn fp-btn-primary" href="https://team236.github.io/Robot_archive#y2026">Meet T.U.B.</a>
+            <a class="fp-btn fp-btn-outline" href="https://team236.github.io/Robot_archive">See every robot</a>
+          </div>
+        </div>
+        <div class="fp-robot-art" aria-hidden="true"><span>2026</span><em>Rebuilt</em></div>
       </section>
 
       <!-- ================= Explore ================= -->
@@ -683,27 +693,16 @@
         </div>
       </section>
 
-      <!-- ================= On the field (live from The Blue Alliance) ================= -->
-      <section class="fp-sec fp-rv" id="fp-field" aria-labelledby="fp-field-h" hidden>
-        <p class="fp-eyebrow">On the field</p>
-        <h2 class="fp-h2" id="fp-field-h">Season results</h2>
-        <p class="fp-season-sum" id="fp-season-sum" hidden></p>
-        <p class="fp-field-note">Live from <a href="https://www.thebluealliance.com/team/236" target="_blank" rel="noopener">The Blue Alliance</a>.</p>
-        <div id="fp-field-body"></div>
-      </section>
-
-      <!-- ================= Latest robot ================= -->
-      <section class="fp-sec fp-robot fp-rv" aria-labelledby="fp-robot-h">
-        <div class="fp-robot-copy">
-          <p class="fp-eyebrow">Latest robot &middot; 2026</p>
-          <h2 class="fp-h2" id="fp-robot-h">T.U.B.</h2>
-          <p>Built for the 2026 <em>FIRST</em>&reg; Robotics Competition game, <em>Rebuilt</em>.</p>
-          <div class="fp-actions">
-            <a class="fp-btn fp-btn-primary" href="https://team236.github.io/Robot_archive#y2026">Meet T.U.B.</a>
-            <a class="fp-btn fp-btn-outline" href="https://team236.github.io/Robot_archive">See every robot</a>
-          </div>
-        </div>
-        <div class="fp-robot-art" aria-hidden="true"><span>2026</span><em>Rebuilt</em></div>
+      <!-- ================= Mission ================= -->
+      <section class="fp-sec fp-rv" aria-labelledby="fp-mission-h">
+        <p class="fp-eyebrow">What we stand for</p>
+        <h2 class="fp-h2" id="fp-mission-h">Our mission</h2>
+        <ul class="fp-goals">
+          <li class="fp-goal fp-goal-1"><i class="fas fa-flask fp-goal-ico" aria-hidden="true"></i><h3>Inspire</h3><p>To inspire and educate students in the fields of STEM.</p></li>
+          <li class="fp-goal fp-goal-2"><i class="fas fa-handshake fp-goal-ico" aria-hidden="true"></i><h3>Gracious Professionalism</h3><p>To foster a culture of Gracious-Professionalism.</p></li>
+          <li class="fp-goal fp-goal-3"><i class="fas fa-trophy fp-goal-ico" aria-hidden="true"></i><h3>Compete</h3><p>To compete at the highest level of <em>FIRST</em> Robotics Competition.</p></li>
+          <li class="fp-goal fp-goal-4"><i class="fas fa-hands-helping fp-goal-ico" aria-hidden="true"></i><h3>Give back</h3><p>To give back to our community through outreach and mentorship.</p></li>
+        </ul>
       </section>
 
       <!-- ================= Join ================= -->
@@ -1384,13 +1383,15 @@
           var nextYear = later.length ? later[0].year : 0;
 
           var groups = [];
-          if (latest) groups.push({ year: latest, list: events.filter(function (e) { return e.year === latest; }), st: d.statusYear === latest ? (d.statuses || {}) : {} });
+          // the coming season goes first, then the season so far
           if (nextYear) groups.push({ year: nextYear, list: later.filter(function (e) { return e.year === nextYear; }), st: {}, up: true });
+          if (latest) groups.push({ year: latest, list: events.filter(function (e) { return e.year === latest; }), st: d.statusYear === latest ? (d.statuses || {}) : {} });
           if (!groups.length) return;
 
           var body = $('fp-field-body'); body.innerHTML = '';
           groups.forEach(function (g, i) {
-            if (i > 0) body.appendChild(mk('h3', 'fp-group-h', 'Up next \u00b7 ' + g.year));
+            if (i > 0) body.appendChild(mk('h3', 'fp-h2 fp-season-h', g.year + ' season'));
+            if (i > 0 && !g.up) body.appendChild($('fp-season-sum'));   // the season summary sits under its own label
             var grid = mk('div', 'fp-events');
             g.list.forEach(function (e) { grid.appendChild(eventCard(e, g.st[e.key], awards, today)); });
             body.appendChild(grid);
@@ -1398,7 +1399,7 @@
           $('fp-field-h').textContent = groups[0].year + ' season';
 
           if (latest) {          // one-line summary of the season so far
-            var yr = groups[0].list.filter(isOfficial);
+            var yr = events.filter(function (e) { return e.year === latest && isOfficial(e); });
             var keys = {}; yr.forEach(function (e) { keys[e.key] = 1; });
             var yAwards = awards.filter(function (a) { return a.year === latest; });
             var yWins = yAwards.filter(function (a) { return a.award_type === 1 && keys[a.event_key]; }).length;
