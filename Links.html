@@ -287,7 +287,10 @@
       .lk-hero { text-align: center; }
       .lk-h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 700; line-height: 1.1; }
       .lk-lead { font-size: 1.1rem; line-height: 1.7; max-width: 40rem; margin: 1rem auto 0; }
-      .lk-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
+      /* flex instead of grid so a part-filled last row sits in the middle */
+      .lk-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; }
+      .lk-grid > .lk-link { flex: 0 0 calc((100% - 2.5rem) / 3); min-width: 0; box-sizing: border-box; }
+      @media (max-width: 1023px) { .lk-grid > .lk-link { flex-basis: calc((100% - 1.25rem) / 2); } }
       a.lk-link { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.4rem; text-decoration: none; color: inherit; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
       a.lk-link:hover { transform: translateY(-3px); }
       body.theme-coolLook a.lk-link:hover { border-color: rgba(140,167,250,.55); box-shadow: 0 14px 30px -16px rgba(90,125,245,.8); }
@@ -307,7 +310,8 @@
       @media (max-width: 640px) {
         .lk-card { padding: 1.25rem; }
         a.lk-link { padding: 1rem 1.1rem; gap: .85rem; }
-        .lk-grid { grid-template-columns: 1fr; gap: .9rem; }
+        .lk-grid { gap: .9rem; }
+        .lk-grid > .lk-link { flex-basis: 100%; }
       }
       @media (prefers-reduced-motion: reduce) { a.lk-link, .lk-go { transition: none; } a.lk-link:hover { transform: none; } }
 
