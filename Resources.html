@@ -308,6 +308,23 @@
       /* a card still waiting for its link: shows "Link coming soon" and can't be clicked */
       a.lk-link.lk-pending { cursor: default; pointer-events: none; }
       a.lk-link.lk-pending .lk-go { opacity: .3; }
+      /* a card that holds a list of links (Onshape plugins): full width, above the other cards */
+      .lk-grid > .lk-group { flex: 0 0 100%; box-sizing: border-box; padding: 1.25rem 1.4rem 1.4rem; }
+      .lk-group-head { display: flex; align-items: center; gap: 1rem; }
+      .lk-sublist { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+      @media (max-width: 640px) { .lk-sublist { grid-template-columns: 1fr; gap: .6rem; } }
+      a.lk-sub { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; padding: .8rem 1rem; border-radius: .75rem; text-decoration: none; color: inherit; font-weight: 600; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+      body.theme-coolLook a.lk-sub { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+      body.theme-easyRead a.lk-sub { background: #f5f7ff; border: 1px solid rgba(30,64,175,.14); }
+      a.lk-sub:hover { transform: translateY(-2px); }
+      body.theme-coolLook a.lk-sub:hover { border-color: rgba(140,167,250,.55); background: rgba(140,167,250,.1); }
+      body.theme-easyRead a.lk-sub:hover { border-color: rgba(30,64,175,.4); background: #eef2ff; }
+      a.lk-sub:focus-visible { outline: 3px solid #8ca7fa; outline-offset: 3px; }
+      .lk-sub-ico { color: #3b8fe6; }
+      .lk-sub-name { flex: 1 1 auto; min-width: 0; }
+      a.lk-sub:hover .lk-go { opacity: 1; transform: translateX(3px); }
+      a.lk-sub.lk-pending { cursor: default; pointer-events: none; }
+      a.lk-sub.lk-pending .lk-go { opacity: .3; }
       .lk-tba { --lk-brand: linear-gradient(135deg, #3f51b5, #1e3a8a); }
       .lk-tba .lk-icon { font-size: 1.35rem; }
       @media (max-width: 640px) {
@@ -356,15 +373,47 @@
            then delete the lk-pending class and the "Link coming soon" pill.
            To add another card, copy one <a class="lk-card lk-link"> ... </a> block. -->
       <section class="lk-grid" aria-label="Team resources">
-        <!-- Onshape plugins: paste the link into href -->
-        <a class="lk-card lk-link lk-pending" href="#" target="_blank" rel="noopener" aria-disabled="true">
-          <span class="lk-icon" style="--lk-brand: linear-gradient(135deg, #0b7bdb, #0a4f9e)"><i class="fas fa-cube" aria-hidden="true"></i></span>
-          <span class="lk-body">
-            <span class="lk-name">Onshape plugins <span class="lk-status">Link coming soon</span></span>
-            <span class="lk-desc">Add-ons we use in Onshape to design robot parts and assemblies.</span>
-          </span>
-          <i class="fas fa-arrow-up-right-from-square lk-go" aria-hidden="true"></i>
-        </a>
+        <!-- Onshape plugins: one card holding a list of plugin links.
+             To add another plugin, copy one <li> ... </li> block. -->
+        <div class="lk-card lk-group">
+          <div class="lk-group-head">
+            <span class="lk-icon" style="--lk-brand: linear-gradient(135deg, #0b7bdb, #0a4f9e)"><i class="fas fa-cube" aria-hidden="true"></i></span>
+            <span class="lk-body">
+              <span class="lk-name">Onshape plugins</span>
+              <span class="lk-desc">Add-ons we use in Onshape to design robot parts and assemblies.</span>
+            </span>
+          </div>
+          <ul class="lk-sublist">
+            <!-- Onshape plugin 1: put its name in lk-sub-name and paste its link into href -->
+            <li><a class="lk-sub lk-pending" href="#" target="_blank" rel="noopener" aria-disabled="true">
+              <i class="fas fa-puzzle-piece lk-sub-ico" aria-hidden="true"></i>
+              <span class="lk-sub-name">Plugin 1</span>
+              <span class="lk-status">Link coming soon</span>
+              <i class="fas fa-arrow-up-right-from-square lk-go" aria-hidden="true"></i>
+            </a></li>
+            <!-- Onshape plugin 2: put its name in lk-sub-name and paste its link into href -->
+            <li><a class="lk-sub lk-pending" href="#" target="_blank" rel="noopener" aria-disabled="true">
+              <i class="fas fa-puzzle-piece lk-sub-ico" aria-hidden="true"></i>
+              <span class="lk-sub-name">Plugin 2</span>
+              <span class="lk-status">Link coming soon</span>
+              <i class="fas fa-arrow-up-right-from-square lk-go" aria-hidden="true"></i>
+            </a></li>
+            <!-- Onshape plugin 3: put its name in lk-sub-name and paste its link into href -->
+            <li><a class="lk-sub lk-pending" href="#" target="_blank" rel="noopener" aria-disabled="true">
+              <i class="fas fa-puzzle-piece lk-sub-ico" aria-hidden="true"></i>
+              <span class="lk-sub-name">Plugin 3</span>
+              <span class="lk-status">Link coming soon</span>
+              <i class="fas fa-arrow-up-right-from-square lk-go" aria-hidden="true"></i>
+            </a></li>
+            <!-- Onshape plugin 4: put its name in lk-sub-name and paste its link into href -->
+            <li><a class="lk-sub lk-pending" href="#" target="_blank" rel="noopener" aria-disabled="true">
+              <i class="fas fa-puzzle-piece lk-sub-ico" aria-hidden="true"></i>
+              <span class="lk-sub-name">Plugin 4</span>
+              <span class="lk-status">Link coming soon</span>
+              <i class="fas fa-arrow-up-right-from-square lk-go" aria-hidden="true"></i>
+            </a></li>
+          </ul>
+        </div>
         <!-- Programming: paste the link into href -->
         <a class="lk-card lk-link lk-pending" href="#" target="_blank" rel="noopener" aria-disabled="true">
           <span class="lk-icon" style="--lk-brand: linear-gradient(135deg, #16a34a, #0f766e)"><i class="fas fa-code" aria-hidden="true"></i></span>
