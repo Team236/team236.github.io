@@ -23,7 +23,7 @@ It started as pure HTML and has since been enhanced with some vibe coding done w
 | --- | --- | --- |
 | Home | `index.html` | The landing page: a slideshow of photos and videos, live numbers and season results from The Blue Alliance, our mission, and the latest robot |
 | About Us | `about_us.html` | Who we are, our mission, and our Hall of Fame status |
-| New Members | `New_members.html` | The slideshow with everything a new member needs to know |
+| 236 Resources | `Resources.html` | Cards linking to Onshape plugins, programming resources and 3D printing software (`New_members.html` now redirects here) |
 | Contact Us | `Contact_Us.html` | How to reach the team |
 | Robot Archive | `Robot_archive.html` | Every robot since 1999: game info, photos, stats links and 3D models |
 | Links | `Links.html` | Our social media |
